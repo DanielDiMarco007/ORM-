@@ -12,7 +12,9 @@ Estacion.hasMany(Conector, {
     onUpdate: 'CASCADE'
 });
 Conector.belongsTo(Estacion, {
-    foreignKey: { name: 'estacionId', allowNull: false }
+    foreignKey: { name: 'estacionId', allowNull: false },
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE'
 });
 
 Usuario.belongsToMany(Conector, {
@@ -32,7 +34,9 @@ Usuario.hasMany(Reserva, {
     onUpdate: 'CASCADE'
 });
 Reserva.belongsTo(Usuario, {
-    foreignKey: { name: 'usuarioId', allowNull: false }
+    foreignKey: { name: 'usuarioId', allowNull: false },
+    onDelete: 'RESTRICT',
+    onUpdate: 'CASCADE'
 });
 
 Conector.hasMany(Reserva, {
@@ -41,7 +45,9 @@ Conector.hasMany(Reserva, {
     onUpdate: 'CASCADE'
 });
 Reserva.belongsTo(Conector, {
-    foreignKey: { name: 'conectorId', allowNull: false }
+    foreignKey: { name: 'conectorId', allowNull: false },
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE'
 });
 
 Usuario.hasMany(Consumo, {
@@ -50,7 +56,9 @@ Usuario.hasMany(Consumo, {
     onUpdate: 'CASCADE'
 });
 Consumo.belongsTo(Usuario, {
-    foreignKey: { name: 'usuarioId', allowNull: false }
+    foreignKey: { name: 'usuarioId', allowNull: false },
+    onDelete: 'RESTRICT',
+    onUpdate: 'CASCADE'
 });
 
 Estacion.hasMany(Consumo, {
@@ -59,7 +67,9 @@ Estacion.hasMany(Consumo, {
     onUpdate: 'CASCADE'
 });
 Consumo.belongsTo(Estacion, {
-    foreignKey: { name: 'estacionId', allowNull: false }
+    foreignKey: { name: 'estacionId', allowNull: false },
+    onDelete: 'RESTRICT',
+    onUpdate: 'CASCADE'
 });
 
 module.exports = {

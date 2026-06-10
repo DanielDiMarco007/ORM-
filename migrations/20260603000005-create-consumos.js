@@ -23,11 +23,23 @@ module.exports = {
       },
       usuarioId: {
         type: Sequelize.UUID,
-        allowNull: true
+        allowNull: false,
+        references: {
+          model: 'usuarios',
+          key: 'id'
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'RESTRICT'
       },
       estacionId: {
         type: Sequelize.UUID,
-        allowNull: true
+        allowNull: false,
+        references: {
+          model: 'estaciones',
+          key: 'id'
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'RESTRICT'
       },
       createdAt: {
         type: Sequelize.DATE,
